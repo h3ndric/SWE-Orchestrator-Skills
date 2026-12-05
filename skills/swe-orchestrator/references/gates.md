@@ -79,6 +79,12 @@ Date: <YYYY-MM-DD> · Status: ⏳ Waiting for owner
   - how to roll back
   - what you need them to do (domain, payment, accounts)
 
+## Delivering a batch of pull requests
+
+- **Batch the work, never the deliverable.** A session may finish several tasks and run the gate once over all of them, but each branch stays its own small PR with its own diff, so a person (or a reviewer agent) can see what changed and why. Never squash a stack into one PR to save merges.
+- **Stacked PRs need a landing sequence.** A PR merges into its *base* branch, so in a stack only the bottom PR reaches `main`. The rest show "Merged" while `main` never gets the work. Any brief or PR body that offers a stack ends with the ordered list, and `gh pr edit <n> --base main` for each step whose base is not `main`. "Merged" is not "landed".
+- **Append-only registers resolve by union, never by picking a side.** When `HARNESS-FEEDBACK`, `TECH-DEBT` or a similar register conflicts, keep both sides' rows, then count the entries: *a* on one side plus *b* on the other, minus the shared ones, must equal what is left. Otherwise a lost row goes unnoticed.
+
 ## Processing owner feedback (change requests)
 
 1. Copy the feedback verbatim into the gate file under "Owner feedback" if they replied in chat.

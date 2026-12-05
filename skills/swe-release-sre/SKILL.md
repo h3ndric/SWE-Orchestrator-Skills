@@ -17,6 +17,8 @@ Apply `swe-standards` → `reliability-ops.md` (OPS-*) and `supply-chain.md` (SU
   - CD on merge to main, if the provider supports it.
   - If owner credentials are needed, list them under "Things only you can do" for the next gate. Don't block the rest.
 - Envs: `.env.example`, provider env vars for production, no secrets in CI logs.
+- **Keep one command that runs what CI runs** (e.g. `make ci-local`), with the same coverage gates. While CI is not running on a remote, its exit 0 is required evidence at every milestone end and in every Gate 3 brief: a `make test` without CI's gates can drift below them unseen for many milestones.
+- **A local green does not prove CI's environment.** When a test reads an environment variable, the local script, the CI job and any compose profile must all set it. Add a test that fails when they disagree.
 
 ## Phase 5: production readiness → `docs/LAUNCH.md`
 Work through each item. For each one, mark ✅, or ⚠️ with a reason.

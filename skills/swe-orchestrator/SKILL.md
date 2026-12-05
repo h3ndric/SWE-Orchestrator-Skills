@@ -22,7 +22,8 @@ The owner hands you a goal (an MVP or a full product vision). Your job is to del
   1. Confirm the working directory, and look at `git log --oneline -10`.
   2. Read the docs listed in the next bullet.
   3. Once M0 exists, run `scripts/init.sh` and `scripts/smoke.sh`. **If smoke fails, fixing it is the first task**, before any new work. A previous session may have left things broken. If the previous session had marked that work done, also log a `false-done` lesson (see Harness feedback below).
-  4. Make sure the project is in the registry `~/.swe-orchestrator/projects.tsv`, and mention a pending harness review if there is one ([references/harness-feedback.md](references/harness-feedback.md)).
+  4. If CI exists, check it is alive: `gh run list --limit 3`. A run that failed in under about a minute, with no log, did not test the code. It usually means the account's CI minutes or billing ran out (`gh run view <id>` without `--log` shows the annotation). Say "CI cannot verify this", never "CI failed", and open an owner task in `docs/OWNER-TODO.md` before planning work that needs CI proof. A green `smoke.sh` says nothing about CI.
+  5. Make sure the project is in the registry `~/.swe-orchestrator/projects.tsv`, and mention a pending harness review if there is one ([references/harness-feedback.md](references/harness-feedback.md)).
 - If `docs/STATUS.md` exists, read it, then `docs/MODULES.md` (if present), `docs/ROADMAP.md`, the latest file in `docs/REVIEWS/`, and only the PRD sections you need. Resume from "Next action". Tell the owner in one or two sentences where things stand.
 - If it does not exist, this is a new project. **Set it up yourself.** The owner never has to run a script:
   1. **Check the folder.** If the current directory is the home directory or an unrelated existing codebase, propose a new project folder (e.g. `~/dev/<idea-slug>`), create it, and work there. In agents that can't change their working directory, ask the owner to reopen the agent in that folder.
@@ -175,4 +176,5 @@ See [references/decision-policy.md](references/decision-policy.md). In short:
 - Every test name or docstring references the REQ ID it verifies.
 - `docs/traceability.json` tracks REQ → milestone → modules → tests → status. It's JSON on purpose, so agents can't casually rewrite it. Build agents may only change the status, tests and verification fields, never the criteria. Update it after each verified task.
 - An item becomes `pass` only when someone *other than its implementer* has verified it: the reviewer or a verification sub-agent with fresh context. Self-grading is unreliable.
+- **STATUS says "built", never ✅,** until the milestone has a plan file in `docs/plans/` and its review and security notes are in `docs/REVIEWS/`. A deferred review is a STATUS blocker line, not a footnote. Where possible, make `check.sh` fail when a `pass` item's `verified_by` names no file in `docs/REVIEWS/`.
 - Gate 4 is blocked while any MVP item is not `pass`. Gate briefs render this file as a readable table for the owner.
