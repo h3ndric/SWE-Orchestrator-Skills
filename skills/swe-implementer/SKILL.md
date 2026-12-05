@@ -49,6 +49,7 @@ Use superpowers `subagent-driven-development` / `executing-plans` and `test-driv
 - **You never mark requirements `pass`.** Report what you believe is done. A separate verifier confirms it.
 - Run `scripts/check.sh` before every commit. Never bypass hooks (`--no-verify`). If a check is wrong, report it instead.
 - **Done means verified:** paste the actual test output summary. Never say "should work".
+- **What "verified" covers.** A pre-commit hook is a subset of the gate, never proof of green: before each commit run the fast static checks the hook skips (format, lint, type-check). A task is done on the **full** suite, not its targeted tests. If it touches containers, networks, tokens, routes, migrations or UI, the end-to-end run is part of done too. Code another session left uncommitted is unverified code: run the gate over it before its first commit.
 
 ## Report (to the orchestrator)
 - the module(s) touched (`MOD-NN`), with test pass/total per module
